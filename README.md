@@ -18,11 +18,11 @@ v4.0.0 离线差旅报销工具，提供网页端与 Android App 端。可运行
 
 ![双端设计总览，第 5 部分](design-board-05.png)
 
-### 网页端 1440
+### 网页端
 
 ![网页端设计稿](design-docs/images/web-desktop.png)
 
-### App 端 390
+### App 端
 
 | 总览 | 出差详情 | 补一张票据 |
 |---|---|---|
