@@ -1,0 +1,301 @@
+{
+  "schema_version": "0.3",
+  "baseline_version": "v3.0.0-2026-11-02",
+  "journeys": [
+    {
+      "id": "JNY-001",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "claim_type": "state_transition",
+      "actor": "出差人",
+      "start_state": "无记录",
+      "action": "新建出差：填目的地与起止日期并提交",
+      "expected_state": "进入详情，2 天、补贴 60 元、无预借字段",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path",
+        "validation"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-002",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "添加飞机票据并上传照片",
+      "expected_state": "票据入列表，缩略图出现，合计 1260",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-003",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "claim_type": "validation",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "在详情页把伙食标准从 30 切到 40",
+      "expected_state": "补贴 60→80，合计 1260→1280",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path",
+        "validation"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-005",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "claim_type": "state_transition",
+      "actor": "出差人",
+      "start_state": "未报销",
+      "action": "在首页出差卡片点“标记已报销”",
+      "expected_state": "卡片变已报销，status=paid",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-006",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "claim_type": "state_transition",
+      "actor": "出差人",
+      "start_state": "已报销",
+      "action": "进详情撤销已报销",
+      "expected_state": "回到未报销可编辑",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "permission"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-007",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-006"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "删除一笔 50 元市内交通票据",
+      "expected_state": "合计由 1310 重算为 1260",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "exception"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-009",
+      "requirement_ids": [
+        "REQ-010",
+        "REQ-016"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "任意状态",
+      "action": "查看月度汇总并导出 CSV",
+      "expected_state": "月度合计 815、分类构成与 CSV 明细完整",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-010",
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "claim_type": "validation",
+      "actor": "出差人",
+      "start_state": "任意状态",
+      "action": "保存姓名/标准，导出并恢复备份",
+      "expected_state": "标准生效且旧记录不变，数据完整恢复",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "persistence"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-011",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "任意状态",
+      "action": "断网刷新并在 390/320/1440 宽度检查",
+      "expected_state": "离线可用，无横向溢出",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path",
+        "persistence"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-012",
+      "requirement_ids": [
+        "REQ-015"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "任意状态",
+      "action": "载入示例后一键清除",
+      "expected_state": "示例全部移除，真实记录保留",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "exception"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-013",
+      "requirement_ids": [
+        "REQ-017"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "给票据添加 PDF 附件并查看/下载/打印",
+      "expected_state": "列表显示 PDF 角标，弹层可打开/下载，粘贴单显示 PDF 文件卡",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-014",
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "给同一张票据添加第二张发票，再添加一张可选行程单",
+      "expected_state": "杂支隐藏行程单；发票可加到 2 张；飞机/市内类别可加行程单且不改变张数",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-015",
+      "requirement_ids": [
+        "REQ-019"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "导出单张发票 PDF，再导出全部发票合并 PDF",
+      "expected_state": "单张票据的多张发票合并 1 个 PDF、全部发票合并 3 页 PDF",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-016",
+      "requirement_ids": [
+        "REQ-020"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "打开出差详情查看票据明细",
+      "expected_state": "票据按日期分组，组头显示日期/笔数/金额",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    },
+    {
+      "id": "JNY-017",
+      "requirement_ids": [
+        "REQ-021"
+      ],
+      "claim_type": "interaction",
+      "actor": "出差人",
+      "start_state": "记录中",
+      "action": "查看出差详情中的账目与票据合计",
+      "expected_state": "显示附件合计 4 张（发票 3 · 行程单 1）",
+      "next_actor": "出差人",
+      "risk_tags": [
+        "core_path"
+      ],
+      "evidence_ids": [
+        "EVD-002"
+      ],
+      "result": "passed"
+    }
+  ]
+}

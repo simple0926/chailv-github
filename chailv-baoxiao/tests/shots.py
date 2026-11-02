@@ -1,0 +1,32 @@
+from playwright.sync_api import sync_playwright
+import pathlib, json
+url = pathlib.Path('dist/差旅报销簿.html').resolve().as_uri()
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    ctx = b.new_context(viewport={'width':390,'height':844}, device_scale_factor=2)
+    pg = ctx.new_page()
+    errs=[]
+    pg.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)))
+    pg.on('console', lambda m: errs.append('CONSOLE '+m.text) if m.type=='error' else None)
+    pg.goto(url); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(300)
+    pg.click('text=先看看示例'); pg.wait_for_timeout(400)
+    pg.evaluate("document.getElementById('toast-root').innerHTML=''")
+    pg.screenshot(path='docs/images/01-home-mobile.png')
+    pg.click('.trip'); pg.wait_for_timeout(400)
+    pg.screenshot(path='docs/images/02-detail-mobile.png', full_page=True)
+    pg.goto(url + '#/month'); pg.wait_for_timeout(500)
+    pg.screenshot(path='docs/images/05-month-mobile.png', full_page=True)
+    pg.goto(url + '#/settings'); pg.wait_for_timeout(400)
+    pg.screenshot(path='docs/images/06-settings-mobile.png', full_page=True)
+    print('mobile overflow', pg.evaluate("document.documentElement.scrollWidth"), pg.evaluate("window.innerWidth"))
+
+    pg2 = ctx.new_page()
+    pg2.set_viewport_size({'width':1440,'height':900})
+    pg2.on('pageerror', lambda e: errs.append('PAGEERROR2 '+str(e)))
+    pg2.goto(url); pg2.wait_for_timeout(500)
+    pg2.screenshot(path='docs/images/07-home-desktop.png', full_page=True)
+    tid = pg2.evaluate("db.trips.find(t=>t.demo && t.status==='pending').id")
+    pg2.goto(url + '#/trip/' + tid); pg2.wait_for_timeout(400)
+    pg2.screenshot(path='docs/images/08-detail-desktop.png', full_page=True)
+    print('errors', errs)
+    b.close()

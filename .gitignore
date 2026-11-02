@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.keystore
+keystore.properties
+android/build/
+android/release/
+tests/out/
+test/backup-test.json
+test/export-test.csv

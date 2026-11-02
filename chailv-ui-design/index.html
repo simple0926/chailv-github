@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>差旅报销簿 · 双端 UI 设计</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="board-head">
+  <a class="board-brand" href="index.html">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4.5h18v23H7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 9h10M11 13.5h10M11 18h7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="21.5" cy="23" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <span><b>差旅报销簿</b><small>界面设计 · 2026.11</small></span>
+  </a>
+  <div class="head-right"><span>v3.0.0</span><a href="web.html">网页端</a><a href="app.html">App 端</a></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">同一套业务，两种使用场合</div>
+      <h1>两种桌面，<br>同一本账簿。</h1>
+      <p class="lede">月底在电脑上摊开核对，途中在手机上收进口袋。不是把同一个页面缩两遍，而是让网页端负责“比较与导出”，App 端负责“记录与完成”。</p>
+      <div class="hero-links"><a class="solid" href="web.html">打开网页端 <span>→</span></a><a class="line" href="app.html">打开 App 端 <span>→</span></a></div>
+    </div>
+    <div class="hero-note">
+      <div class="note-head"><span>设计北极星</span><i></i></div>
+      <blockquote>“把报销单从一张要填的表格，变成一本摊开能核对、合上能带走的账簿。”</blockquote>
+      <div class="note-meta"><span>纸张 / 墨绿 / 印章 / 账线</span><span>1440 × 900<br>390 × 844</span></div>
+    </div>
+  </section>
+
+  <section class="previews">
+    <article class="preview web-preview">
+      <div class="preview-head"><div><span class="label">网页端</span><h2>摊开核对</h2></div><p>书脊导航 + 记录表 + 右侧账页</p></div>
+      <a class="shot-link" href="web.html"><img src="shots/web-1440.png?v=4" alt="网页端总览界面"></a>
+    </article>
+    <article class="preview app-preview">
+      <div class="preview-head"><div><span class="label">App 端</span><h2>合上带走</h2></div><p>一张卡，一个主入口</p></div>
+      <a class="phone-link" href="app.html"><span class="phone-frame"><img src="shots/app-home.png?v=4" alt="App 端首页界面"></span></a>
+    </article>
+  </section>
+
+  <section class="split">
+    <div class="section-head"><span class="label">功能分工</span><h2>同一件事，在两端落在不同位置</h2></div>
+    <div class="roles">
+      <article class="role"><span class="num">01</span><h3>记录</h3><p>新建出差、补发票、收行程单。App 用底部弹层，单手完成；网页用居中表单，键盘友好。</p></article>
+      <article class="role"><span class="num">02</span><h3>核对</h3><p>网页端把金额、附件、日期放在同一条视线上；右侧账页不离开列表，适合月底连续看十几笔。</p></article>
+      <article class="role"><span class="num">03</span><h3>归档</h3><p>两端都能标记已报销。网页在表格与账页，App 在卡片印章与详情底栏；已报销只读，可撤销。</p></article>
+    </div>
+  </section>
+
+  <section class="differences">
+    <div class="section-head"><span class="label">双端差异</span><h2>不是复制粘贴</h2></div>
+    <table>
+      <thead><tr><th>维度</th><th>网页端</th><th>App 端</th></tr></thead>
+      <tbody>
+        <tr><td>主任务</td><td>比较、导出、归档</td><td>收票、补一张、看状态</td></tr>
+        <tr><td>对象单位</td><td>一次出差一行</td><td>一次出差一张卡</td></tr>
+        <tr><td>详情</td><td>右侧账页，不离开列表</td><td>全屏详情，返回列表</td></tr>
+        <tr><td>输入</td><td>居中弹层</td><td>底部弹层</td></tr>
+        <tr><td>新增</td><td>左上按钮</td><td>底部中央抬起按钮</td></tr>
+        <tr><td>状态动作</td><td>表格印章 + 账页操作</td><td>卡片印章 + 固定底栏</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="screens">
+    <div class="section-head"><span class="label">App 三屏</span><h2>从总览到一张发票</h2><a href="app.html">打开可操作原型 →</a></div>
+    <div class="screen-row">
+      <figure><img src="shots/app-home.png?v=4" alt="App 首页"><figcaption><b>01 总览</b><span>未报销 + 出差卡片</span></figcaption></figure>
+      <figure><img src="shots/app-detail.png?v=4" alt="App 出差详情"><figcaption><b>02 详情</b><span>合计 + 按日票据</span></figcaption></figure>
+      <figure><img src="shots/app-sheet.png?v=4" alt="App 补票弹层"><figcaption><b>03 补票</b><span>多张发票 + 行程单</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="system">
+    <div class="section-head"><span class="label">账簿语言</span><h2>一套可复用的界面语法</h2></div>
+    <div class="system-grid">
+      <div class="type-card">
+        <span class="label">字体</span>
+        <div class="type-serif">差旅账簿</div>
+        <div class="type-sans">宋体负责标题与目的地，苹方负责操作，等宽数字负责金额。</div>
+        <div class="type-mono">¥3,387.00 &nbsp; 11.01 — 11.02</div>
+      </div>
+      <div class="swatches">
+        <span class="label">色板</span>
+        <div class="swatch-row"><i style="background:#f4efe4"></i><b>纸</b><em>#F4EFE4</em></div>
+        <div class="swatch-row"><i style="background:#1f3529"></i><b>墨</b><em>#1F3529</em></div>
+        <div class="swatch-row"><i style="background:#2d5a43"></i><b>墨绿</b><em>#2D5A43</em></div>
+        <div class="swatch-row"><i style="background:#a74435"></i><b>印章</b><em>#A74435</em></div>
+        <div class="swatch-row"><i style="background:#94703a"></i><b>金</b><em>#94703A</em></div>
+      </div>
+      <div class="rules-card">
+        <span class="label">规则</span>
+        <ul>
+          <li>1px 账线，不做重阴影</li>
+          <li>金额等宽、右对齐</li>
+          <li>日期写 <b>11.01</b>，不写 2026/11/01</li>
+          <li>状态只用红/绿两枚印章</li>
+          <li>类别用字，不用八种颜色</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="board-foot">
+    <div><b>差旅报销簿</b><span>网页端 1440 · App 端 390 · 离线单文件</span></div>
+    <div class="foot-links"><a href="功能分析.md">功能分析</a><a href="设计说明.md">设计说明</a><a href="web.html">网页端</a><a href="app.html">App 端</a></div>
+  </footer>
+</main>
+</body>
+</html>

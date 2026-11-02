@@ -1,0 +1,453 @@
+{
+  "schema_version": "0.3",
+  "skill_version": "0.2",
+  "mode": "incremental",
+  "scope_id": "SCOPE-001",
+  "baseline_version": "v3.0.0-2026-11-02",
+  "evidence_manifest": "evidence-manifest.json",
+  "journey_coverage": "journey-coverage.json",
+  "current_phase": "P8_HANDOFF",
+  "phases": {
+    "P1_EVIDENCE": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "evidence-manifest.json",
+        "../requirements-analysis.md"
+      ],
+      "evidence": [
+        "EV-IMG-001",
+        "EV-IMG-002",
+        "SRC-001"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P2_REQUIREMENTS": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../requirements-analysis.md",
+        "../需求分析与原型设计.md"
+      ],
+      "evidence": [
+        "REQ-001…REQ-021",
+        "D-001…D-022"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P3_BUSINESS_MODEL": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../requirements-analysis.md",
+        "../prototype-spec.md"
+      ],
+      "evidence": [
+        "STATUS-draft",
+        "STATUS-pending",
+        "STATUS-paid"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P4_FLOW": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../prototype-spec.md",
+        "journey-coverage.json"
+      ],
+      "evidence": [
+        "JNY-001…JNY-012",
+        "F-01…F-05"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P5_PAGE_SPEC": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../prototype-spec.md"
+      ],
+      "evidence": [
+        "PAGE-001…PAGE-005",
+        "MODAL-001…MODAL-003"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P6_BUILD": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../../dist/差旅报销簿.html",
+        "../../src/app.js",
+        "../../src/app.css"
+      ],
+      "evidence": [
+        "EVD-001",
+        "screenshots/01-home-mobile.png"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P7_PACKAGE": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../../dist/差旅报销簿.html",
+        "../../build.mjs"
+      ],
+      "evidence": [
+        "EVD-001",
+        "EVD-003"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    },
+    "P8_HANDOFF": {
+      "status": "confirmed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "artifacts": [
+        "../acceptance-report.md",
+        "../design-qa.md",
+        "../../tests/results.json",
+        "../../tests/export-single.pdf",
+        "../../tests/export-all.pdf"
+      ],
+      "evidence": [
+        "EVD-001",
+        "EVD-002",
+        "EVD-003",
+        "JNY-017"
+      ],
+      "decision_ids": [],
+      "confirmed_by": "出差人委托 + 智能体验收",
+      "confirmed_at": "2026-11-02T17:05:00+08:00",
+      "revalidated_by": null,
+      "revalidated_at": null,
+      "reason": null,
+      "scope_decision_id": null,
+      "invalidated_by": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "单用户、单机、离线；无登录/审批/云端",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P3_BUSINESS_MODEL",
+        "P6_BUILD",
+        "P7_PACKAGE"
+      ]
+    },
+    {
+      "id": "D-002",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "一条出差 = 一张粘贴单 = 一张报销单；月度只做汇总封面",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-003",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "人民币两位小数、四舍五入；标准财务大写",
+      "affected_phases": [
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-004",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "天数含首尾，同日计 1 天；夜数=天数−1",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-005",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "伙食补助按“天数 × 30/40 元”自动生成，详情页可切换；住宿按实际票据，另给标准对照与超标提示",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-006",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "照片 1000px / JPEG 0.62 存 localStorage；容量不足提示",
+      "affected_phases": [
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-007",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "复刻绿色报销单与黑色粘贴单，A4 竖版",
+      "affected_phases": [
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE"
+      ]
+    },
+    {
+      "id": "D-008",
+      "status": "superseded",
+      "date": "2026-11-02",
+      "rule": "记录中/待报销/已报销三态；已报销只读可撤销",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-009",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "月度归属按开始日期所在月",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-010",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "增加月度汇总单据（无实物样张）",
+      "affected_phases": [
+        "P4_FLOW",
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-011",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "移动优先：≤860px 底部导航+弹层；桌面侧栏",
+      "affected_phases": [
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-012",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "单文件离线交付，零外部依赖",
+      "affected_phases": [
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-013",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "档案字段姓名/部门/职别；标准伙食/天、住宿/晚",
+      "affected_phases": [
+        "P5_PAGE_SPEC"
+      ]
+    },
+    {
+      "id": "D-014",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "示例数据打 demo 标记，可一键清除",
+      "affected_phases": [
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-015",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "当月明细 CSV，UTF-8 BOM",
+      "affected_phases": [
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-016",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "标准按创建出差时快照，避免影响历史台账",
+      "affected_phases": [
+        "P3_BUSINESS_MODEL",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-017",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v1.1.0 去掉出差事由与预借旅费，移除应补/应退、原借/剩余交回；伙食补助改为 30/40 二选一",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-018",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v1.2.0 票据附件支持图片或 PDF；图片压缩，PDF 原样且 ≤2MB；PDF 在打印件中显示文件卡",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-019",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v1.3.0 每张票据分「发票/票据」「行程单」两个附件位；两者各自可为图片/PDF；打印粘贴单各出一张卡",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-020",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v2.0.0 下线表单打印入口与路由；打印对象改为发票 PDF，支持单张与全部合并",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-021",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "票据明细按日期分组，组头显示日期、周几、笔数、金额",
+      "affected_phases": [
+        "P5_PAGE_SPEC",
+        "P6_BUILD"
+      ]
+    },
+    {
+      "id": "D-022",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v2.1.0 每张票据发票可多张、行程单可选；张数=发票数自动统计；出差详情显示附件合计（含行程单）",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P7_PACKAGE",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-023",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "行程单仅在飞机与市内类别显示；火车/汽车/船/住宿/杂支隐藏；已有行程单仅这两类保留",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P8_HANDOFF"
+      ]
+    },
+    {
+      "id": "D-024",
+      "status": "confirmed",
+      "date": "2026-11-02",
+      "rule": "v3.0.0 去掉提交报销与待报销；仅未报销/已报销两态；首页卡片直接标记已报销，点即生效",
+      "affected_phases": [
+        "P2_REQUIREMENTS",
+        "P3_BUSINESS_MODEL",
+        "P5_PAGE_SPEC",
+        "P6_BUILD",
+        "P8_HANDOFF"
+      ]
+    }
+  ],
+  "open_decisions": [],
+  "invalidated_artifacts": [
+    "v2.2.0 三态验收证据（已由 v3.0.0 两态取代）"
+  ],
+  "last_verified_at": "2026-11-02T17:05:00+08:00",
+  "next_safe_action": "按真实使用反馈继续增量修订；首页标记已报销已纳入回归。"
+}

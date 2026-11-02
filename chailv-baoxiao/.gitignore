@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+tests/backup-test.json
+tests/export-test.csv
+tests/*.log
+docs/images/error-state.png

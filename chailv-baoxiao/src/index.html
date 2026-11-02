@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7">
+<meta name="description" content="差旅报销簿：离线记录出差票据、自动算钱、按日期归集票据，并导出/打印发票 PDF。">
+<title>差旅报销簿</title>
+<style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+<div id="app" class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="主导航"></aside>
+  <main class="main">
+    <div class="wrap" id="view"></div>
+  </main>
+  <nav class="tabbar" id="tabbar" aria-label="底部导航"></nav>
+</div>
+
+<div id="print-root"></div>
+<div id="modal-root"></div>
+<div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+<!-- 原型内嵌说明（交付契约）：需求 / 角色 / 流程 / 页面指南 / 版本 -->
+<section id="bpd-docs" hidden>
+<!-- BPD:REQUIREMENTS -->
+<div data-bpd="requirements">
+  <h2>需求摘要</h2>
+  <p>REQ-001 一条出差归集一组票据；REQ-002 天数含首尾、夜数=天数−1；REQ-003 八类票据；REQ-004 票据照片离线压缩留存；REQ-005 伙食补助按天数×30/40 元、住宿对照标准提示超标；REQ-006 实时合计；REQ-008 未报销/已报销两态，首页卡片可标记已报销，已报销只读可撤销；REQ-010 月度汇总；REQ-011 localStorage + JSON 备份；REQ-012 移动/桌面响应式；REQ-013 单文件离线；REQ-014 档案与标准；REQ-015 示例数据可清除；REQ-016 当月 CSV；REQ-017 票据附件支持图片与 PDF；REQ-018 每张票据可上传多张发票，行程单仅飞机/市内类别可选，张数按发票自动统计；REQ-019 单张发票与全部发票导出 PDF；REQ-020 票据明细按日期分组；REQ-021 出差附件合计含行程单。</p>
+  <p>完整基线见 requirements-analysis.md 与 prototype-spec.md（基线 v1.0.0-2026-11-02）。</p>
+</div>
+<!-- BPD:ROLES -->
+<div data-bpd="roles">
+  <h2>角色与权限</h2>
+  <p>出差人为唯一系统角色，拥有本机全部记录的增删改查、状态流转、发票 PDF 导出、备份权限。主管/会计为线下审批角色，不在系统内。无审批流、无联网、无多用户。</p>
+</div>
+<!-- BPD:FLOWS -->
+<div data-bpd="flows">
+  <h2>业务流程</h2>
+  <svg viewBox="0 0 760 120" width="760" height="120" role="img" aria-label="主流程：新建出差到已报销">
+    <defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2b5b43"/></marker></defs>
+    <g fill="#fffdf8" stroke="#2b5b43" stroke-width="1.2">
+      <rect x="8" y="38" width="104" height="38" rx="6"/><rect x="140" y="38" width="104" height="38" rx="6"/>
+      <rect x="272" y="38" width="104" height="38" rx="6"/><rect x="404" y="38" width="112" height="38" rx="6"/>
+      <rect x="544" y="38" width="96" height="38" rx="6"/><rect x="668" y="38" width="84" height="38" rx="6"/>
+    </g>
+    <g fill="#2b5b43" font-family="PingFang SC, sans-serif" font-size="12" text-anchor="middle">
+      <text x="60" y="62">① 新建出差</text><text x="192" y="62">② 登记票据</text>
+      <text x="324" y="62">③ 自动算钱</text><text x="460" y="62">④ 导出/打印发票</text>
+      <text x="592" y="62">⑤ 提交报销</text><text x="710" y="62">⑥ 标记已报销</text>
+    </g>
+    <g stroke="#2b5b43" stroke-width="1.4" marker-end="url(#arw)">
+      <line x1="112" y1="57" x2="136" y2="57"/><line x1="244" y1="57" x2="268" y2="57"/>
+      <line x1="376" y1="57" x2="400" y2="57"/><line x1="516" y1="57" x2="540" y2="57"/>
+      <line x1="640" y1="57" x2="664" y2="57"/>
+    </g>
+    <text x="460" y="100" fill="#7c8074" font-family="PingFang SC, sans-serif" font-size="11" text-anchor="middle">删除/撤销可回到可编辑状态；已报销为只读，撤销后回到待报销</text>
+  </svg>
+  <p>子流程：F-02 撤销与纠错；F-03 月度汇总与 CSV；F-04 JSON 备份恢复；F-05 示例数据载入与清除；F-06 单张/全部发票 PDF 导出。</p>
+</div>
+<!-- BPD:PAGE_GUIDES -->
+<div data-bpd="page-guides">
+  <h2>页面指南</h2>
+  <p>PAGE-001 总览：月份切换、四项指标、状态筛选、出差卡片、空态、示例提示。PAGE-002 详情：账目面板、补贴（30/40 可改）、票据按日期分组（图片/PDF/发票+行程单）、单张/全部发票导出 PDF、已报销撤销。PAGE-003 月度：指标、分类构成、简表、CSV。PAGE-005 设置：档案、标准、备份恢复、清空、示例。</p>
+  <p>字段、校验、异常与验收点见 prototype-spec.md。</p>
+</div>
+<!-- BPD:VERSION -->
+<div data-bpd="version">
+  <h2>版本</h2>
+  <p>差旅报销簿 v3.0.0 · 基线 2026-11-02 · 离线单文件 · 需求/原型/验收记录同基线。</p>
+</div>
+</section>
+
+<noscript><p style="padding:24px;font-family:sans-serif">这个应用需要启用 JavaScript 才能记录和计算。请换用支持 JavaScript 的浏览器打开。</p></noscript>
+
+<script>/*__INLINE_JS__*/</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+{
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "results": [
+    {
+      "test": "T1 空态引导",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T2 载入示例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T2b 示例 4 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T3 出差弹层打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T3b 必填校验",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T3c 创建后进入详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T3d 天数与补贴",
+      "ok": true,
+      "detail": "返回总览\n2026年11月1日 – 2026年11月2日 · 2 天\n成都\n未报销\n1 晚\n附件 0 张\n创建于 2026年11月2日\n编辑\n本次差旅合计\n¥60.00\n出差天数\n2 天\n附件合计\n0 张\n伙食补助 ¥60.00\n住宿 ¥0.00\n交通及其他 ¥0.00\n发票 0 · 行程单 0\n添加票据\n标记已报销\n"
+    },
+    {
+      "test": "T3e 无预借与应补",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T4 票据计入合计",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T5 照片预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T5b 列表缩略图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T5c 合计更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T5d 照片查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T7 首页标记已报销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T7b 详情显示已报销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T7c 已报销只读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T7d 撤销回未报销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T8 刷新后数据仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T9 删除票据与重算",
+      "ok": true,
+      "detail": "2->1"
+    },
+    {
+      "test": "T10 月度汇总",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T10b CSV 导出",
+      "ok": true,
+      "detail": "\"日期\",\"目的地\",\"类别\",\"金额\",\"票据张数\",\"状态\",\"备注\"\n\"2026-11-01\",\"成都\",\"伙食补助\",\"60.00\",\"\",\"未报销\","
+    },
+    {
+      "test": "T11 备份内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T11b 清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T11c 导入恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T12 档案与标准保存",
+      "ok": true,
+      "detail": "{'name': '王小明', 'dept': '产品设计部', 'title': '产品经理', 'mealStd': 40, 'hotelStd': 400}"
+    },
+    {
+      "test": "T12b 旧记录标准不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T15 断网可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T16 无横向溢出（总览）",
+      "ok": true,
+      "detail": "{'w': 390, 'i': 390}"
+    },
+    {
+      "test": "T16 无横向溢出 #/month",
+      "ok": true,
+      "detail": "{'w': 390, 'i': 390}"
+    },
+    {
+      "test": "T16 无横向溢出 #/settings",
+      "ok": true,
+      "detail": "{'w': 390, 'i': 390}"
+    },
+    {
+      "test": "T16 无横向溢出 #/trip/mvyxom6w45imh",
+      "ok": true,
+      "detail": "{'w': 390, 'i': 390}"
+    },
+    {
+      "test": "T19 清除示例保留真实记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T20 出差表单无已删字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T20b 伙食标准可选 30/40",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T20c 详情有 30/40 切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T20d 切换标准重算补贴",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T20g 月度表已移除事由列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T21 PDF 附件预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T21b PDF 入列表并计入合计",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T21c PDF 原样存储",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T21d PDF 查看弹层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T21e PDF 下载",
+      "ok": true,
+      "detail": "invoice.pdf"
+    },
+    {
+      "test": "T22 非飞机/市内不显示行程单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22a 发票添加入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22b 加一张发票张数变 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22c 市内类别显示行程单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22d 行程单不影响张数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22e 存入 3 个附件且张数为 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T22f 附件画廊三项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T23 票据按日期分组",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T23b 日期组显示笔数与金额",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T24 单张票据的多张发票合并 PDF",
+      "ok": true,
+      "detail": "发票_2026-11-02_市内交通_成都.pdf"
+    },
+    {
+      "test": "T25 全部发票合并 PDF",
+      "ok": true,
+      "detail": "差旅发票_成都_2026-11-01.pdf"
+    },
+    {
+      "test": "T25b 导出按钮存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "T26 出差附件合计含行程单",
+      "ok": true,
+      "detail": "返回总览\n2026年11月1日 – 2026年11月2日 · 2 天\n成都\n未报销\n1 晚\n附件 4 张\n创建于 2026年11月2日\n编辑\n本次差旅合计\n¥1,368.00\n出差天数\n2 天\n附件合计\n4 张\n伙食补助 ¥80.00\n住宿 ¥0.00\n交通及其他 ¥1,288.00\n发票 3 · 行程单 1\n添加票据\n标记已报销\n补贴与住宿\n伙食标准可选 30 或 40 元/天\n途中伙食补助\n补助\n天 ×\n30\n40\n元/天\n¥80.00\n按出差 2 天自动计算 · 40 元/天\n住宿费\n按实际票据 · 1 晚 "
+    },
+    {
+      "test": "T18 控制台无错误",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "console_errors": []
+}

@@ -1,0 +1,380 @@
+{
+  "schema_version": "0.3",
+  "baseline_version": "v3.0.0-2026-11-02",
+  "evidence": [
+    {
+      "id": "EVD-001",
+      "kind": "implementation",
+      "claims": [
+        {
+          "requirement_id": "REQ-001",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-001-IMPL",
+          "assertions": [
+            "出差表单只含目的地、起止日期、30/40 伙食标准与补助天数；详情提供编辑与删除；每条出差对应 greenDoc 与 blackDoc 各一张"
+          ]
+        },
+        {
+          "requirement_id": "REQ-002",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-002-IMPL",
+          "assertions": [
+            "totals() 以 daysBetween(start,end)+1 计算天数，nights=max(0,days-1)"
+          ]
+        },
+        {
+          "requirement_id": "REQ-003",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-003-IMPL",
+          "assertions": [
+            "票据弹层提供八类票据及金额、日期、地点、张数、备注"
+          ]
+        },
+        {
+          "requirement_id": "REQ-004",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-004-IMPL",
+          "assertions": [
+            "compressImage 将照片压到最长边 1000px、JPEG 0.62，并以 dataURL 保存在本机"
+          ]
+        },
+        {
+          "requirement_id": "REQ-005",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-005-IMPL",
+          "assertions": [
+            "伙食补助=补助天数×30 或 40；mealStd 只接受 30/40，详情页可切换；住宿按实际票据并计算 hotelOver"
+          ]
+        },
+        {
+          "requirement_id": "REQ-006",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-006-IMPL",
+          "assertions": [
+            "合计=伙食+住宿+交通+行李+市内+杂支；不再计算预借或应补/应退"
+          ]
+        },
+        {
+          "requirement_id": "REQ-008",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-008-IMPL",
+          "assertions": [
+            "仅 draft/paid 两态；首页卡片未报销显示标记按钮，点击直接 paid 并写 paidAt；已报销只读、可撤销回 draft；无提交报销/待报销"
+          ]
+        },
+        {
+          "requirement_id": "REQ-010",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-010-IMPL",
+          "assertions": [
+            "monthStats 按开始日期所在月归集，输出次数、合计、分类构成、待报销/已报销与张数"
+          ]
+        },
+        {
+          "requirement_id": "REQ-011",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-011-IMPL",
+          "assertions": [
+            "localStorage 持久化；exportJSON/importJSON/clearAll 带确认与格式校验"
+          ]
+        },
+        {
+          "requirement_id": "REQ-012",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-012-IMPL",
+          "assertions": [
+            "≤860px 使用底部导航与底部弹层；≥1100px 使用侧栏与两列布局"
+          ]
+        },
+        {
+          "requirement_id": "REQ-013",
+          "claim_type": "delivery",
+          "scenario_id": "SCN-REQ-013-IMPL",
+          "assertions": [
+            "dist 产物为单个 HTML，CSS/JS/SVG 全部内联，无外部链接"
+          ]
+        },
+        {
+          "requirement_id": "REQ-014",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-014-IMPL",
+          "assertions": [
+            "设置页保存姓名、部门、职别、伙食标准（30/40 下拉）与住宿标准，并用于新建出差"
+          ]
+        },
+        {
+          "requirement_id": "REQ-015",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-015-IMPL",
+          "assertions": [
+            "loadDemo 生成带 demo 标记的示例；clearDemo 仅删除 demo 记录"
+          ]
+        },
+        {
+          "requirement_id": "REQ-016",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-016-IMPL",
+          "assertions": [
+            "exportCSV 输出当月伙食与逐笔票据明细，列不含事由与预借，UTF-8 BOM"
+          ]
+        },
+        {
+          "requirement_id": "REQ-017",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-017-IMPL",
+          "assertions": [
+            "receipts[].attachments 支持图片与 PDF；PDF 原样 dataURL，可查看/下载"
+          ]
+        },
+        {
+          "requirement_id": "REQ-018",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-018-IMPL",
+          "assertions": [
+            "发票可多张；行程单仅在“飞机”和“市内”类别渲染，其他类别隐藏；张数=发票数量；保存时其他类别剔除行程单"
+          ]
+        },
+        {
+          "requirement_id": "REQ-019",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-019-IMPL",
+          "assertions": [
+            "exportInvoicePdf 导出单张发票；exportAllInvoicesPdf 用 pdf-lib 合并本趟发票，图片转 A4 页、PDF 复制页面并下载"
+          ]
+        },
+        {
+          "requirement_id": "REQ-020",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-020-IMPL",
+          "assertions": [
+            "receiptPanel 按 date 分组，组头显示日期、周几、笔数与金额合计"
+          ]
+        },
+        {
+          "requirement_id": "REQ-021",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-021-IMPL",
+          "assertions": [
+            "totals() 统计 attInv/attIti/atts；详情账目右侧显示“附件合计 X 张”，底部显示发票与行程单分项"
+          ]
+        }
+      ],
+      "path": "../../dist/差旅报销簿.html",
+      "result": "passed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "captured_at": "2026-11-02T17:05:00+08:00"
+    },
+    {
+      "id": "EVD-002",
+      "kind": "test",
+      "claims": [
+        {
+          "requirement_id": "REQ-001",
+          "claim_type": "state_transition",
+          "scenario_id": "JNY-001",
+          "assertions": [
+            "T3 系列通过：必填校验生效，创建成都 2 天出差后进入详情，补贴 60；T20 确认表单已无出差事由与预借旅费"
+          ]
+        },
+        {
+          "requirement_id": "REQ-002",
+          "claim_type": "state_transition",
+          "scenario_id": "JNY-001",
+          "assertions": [
+            "T3 系列通过：必填校验生效，创建成都 2 天出差后进入详情，补贴 60；T20 确认表单已无出差事由与预借旅费"
+          ]
+        },
+        {
+          "requirement_id": "REQ-003",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-002",
+          "assertions": [
+            "T4、T5、T5b 通过：飞机 1200 计入合计，照片压缩后出现缩略图，合计 1310"
+          ]
+        },
+        {
+          "requirement_id": "REQ-004",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-002",
+          "assertions": [
+            "T4、T5、T5b 通过：飞机 1200 计入合计，照片压缩后出现缩略图，合计 1310"
+          ]
+        },
+        {
+          "requirement_id": "REQ-005",
+          "claim_type": "validation",
+          "scenario_id": "JNY-003",
+          "assertions": [
+            "T20c/T20d 通过：切换 30→40 后 mealStd=40、补贴由 60 重算为 80、合计 1260→1280；T3e 确认无应补/应退"
+          ]
+        },
+        {
+          "requirement_id": "REQ-006",
+          "claim_type": "validation",
+          "scenario_id": "JNY-003",
+          "assertions": [
+            "T20c/T20d 通过：切换 30→40 后 mealStd=40、补贴由 60 重算为 80、合计 1260→1280；T3e 确认无应补/应退"
+          ]
+        },
+        {
+          "requirement_id": "REQ-008",
+          "claim_type": "state_transition",
+          "scenario_id": "JNY-005",
+          "assertions": [
+            "T7 通过：首页卡片点“标记已报销”后 status=paid，卡片显示已报销"
+          ]
+        },
+        {
+          "requirement_id": "REQ-008",
+          "claim_type": "state_transition",
+          "scenario_id": "JNY-006",
+          "assertions": [
+            "T7b/T7c/T7d 通过：已报销隐藏添加/编辑，撤销后回到未报销"
+          ]
+        },
+        {
+          "requirement_id": "REQ-003",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-007",
+          "assertions": [
+            "T9 通过：删除票据后合计由 1310 重算为 1260，无残留金额"
+          ]
+        },
+        {
+          "requirement_id": "REQ-006",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-007",
+          "assertions": [
+            "T9 通过：删除票据后合计由 1310 重算为 1260，无残留金额"
+          ]
+        },
+        {
+          "requirement_id": "REQ-010",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-009",
+          "assertions": [
+            "T10、T10b 通过：月度含成都记录，CSV 含飞机费与合计行，列不含事由/预借"
+          ]
+        },
+        {
+          "requirement_id": "REQ-016",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-009",
+          "assertions": [
+            "T10、T10b 通过：月度含成都记录，CSV 含飞机费与合计行，列不含事由/预借"
+          ]
+        },
+        {
+          "requirement_id": "REQ-011",
+          "claim_type": "validation",
+          "scenario_id": "JNY-010",
+          "assertions": [
+            "T8、T11、T11c、T12 通过：刷新保留、备份恢复、档案保存，旧记录 mealStd 仍为 30"
+          ]
+        },
+        {
+          "requirement_id": "REQ-014",
+          "claim_type": "validation",
+          "scenario_id": "JNY-010",
+          "assertions": [
+            "T8、T11、T11c、T12 通过：刷新保留、备份恢复、档案保存，旧记录 mealStd 仍为 30"
+          ]
+        },
+        {
+          "requirement_id": "REQ-012",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-011",
+          "assertions": [
+            "T15、T16 通过：断网刷新可用，总览/月度/设置/详情/打印均无横向溢出"
+          ]
+        },
+        {
+          "requirement_id": "REQ-013",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-011",
+          "assertions": [
+            "T15、T16 通过：断网刷新可用，总览/月度/设置/详情/打印均无横向溢出"
+          ]
+        },
+        {
+          "requirement_id": "REQ-015",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-012",
+          "assertions": [
+            "T2、T19 通过：载入 4 条示例，清除后仅保留真实记录"
+          ]
+        },
+        {
+          "requirement_id": "REQ-017",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-013",
+          "assertions": [
+            "T21a-g 通过：PDF 预览、入列表并计合计、原样存储、查看弹层、下载、粘贴单 PDF 卡、单页 A4"
+          ]
+        },
+        {
+          "requirement_id": "REQ-018",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-014",
+          "assertions": [
+            "T22 通过：杂支类别隐藏行程单；加第二张发票张数 1→2；切到市内后出现行程单，加行程单不影响张数"
+          ]
+        },
+        {
+          "requirement_id": "REQ-019",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-015",
+          "assertions": [
+            "T24/T25 通过：单张图片发票导出 1 页 PDF；图片+PDF 全部合并导出 2 页，文件名以“发票_/差旅发票_”开头"
+          ]
+        },
+        {
+          "requirement_id": "REQ-020",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-016",
+          "assertions": [
+            "T23/T23b 通过：票据明细出现日期组“11月2日 · 周一”，组头显示 2 笔与 ¥1,288.00"
+          ]
+        },
+        {
+          "requirement_id": "REQ-021",
+          "claim_type": "interaction",
+          "scenario_id": "JNY-017",
+          "assertions": [
+            "T26 通过：详情显示附件合计 4 张，发票 3 · 行程单 1"
+          ]
+        }
+      ],
+      "path": "../../tests/results.json",
+      "result": "passed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "captured_at": "2026-11-02T17:05:00+08:00"
+    },
+    {
+      "id": "EVD-003",
+      "kind": "browser",
+      "claims": [
+        {
+          "requirement_id": "REQ-020",
+          "claim_type": "presence",
+          "scenario_id": "SCN-REQ-020-VISUAL",
+          "assertions": [
+            "手机详情页出现日期组头与右对齐合计，票据行显示 PDF 角标与导出图标"
+          ]
+        },
+        {
+          "requirement_id": "REQ-019",
+          "claim_type": "delivery",
+          "scenario_id": "SCN-REQ-019-VISUAL",
+          "assertions": [
+            "票据面板头可见“导出全部发票 PDF”，行内可见导出按钮"
+          ]
+        }
+      ],
+      "path": "../images/22-date-groups-export.png",
+      "result": "passed",
+      "baseline_version": "v3.0.0-2026-11-02",
+      "captured_at": "2026-11-02T17:05:00+08:00"
+    }
+  ]
+}

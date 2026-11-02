@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.3",
+  "sources": [
+    {
+      "source_id": "SRC-002",
+      "path": "../evidence/form-green-travel-expense.jpg",
+      "kind": "image",
+      "authority": "business_and_visual_evidence",
+      "total_units": 1,
+      "requires_visual_review": true,
+      "units": [
+        {
+          "unit_id": "green-form",
+          "sequence": 1,
+          "inspected": true,
+          "inspection_methods": [
+            "visual",
+            "render"
+          ],
+          "classification": "mixed",
+          "evidence_ids": [
+            "EV-IMG-001"
+          ],
+          "notes": "绿色《差旅费报销单》：抬头姓名/职别/起止/共几天/事由；表体为起讫地点、途中伙食补助(天数/标准/金额)、住宿费(天数/标准/金额)、车船杂支费(火车/汽车/船/飞机/行李/市内交通/杂支)、单据张数、金额；页脚大写金额万仟佰拾元角分、原借旅费/报销/剩余交回、主管/会计/出差人员签字。"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "path": "../evidence/form-black-receipt-paste.jpg",
+      "kind": "image",
+      "authority": "business_and_visual_evidence",
+      "total_units": 1,
+      "requires_visual_review": true,
+      "units": [
+        {
+          "unit_id": "black-form",
+          "sequence": 1,
+          "inspected": true,
+          "inspection_methods": [
+            "visual",
+            "render"
+          ],
+          "classification": "mixed",
+          "evidence_ids": [
+            "EV-IMG-002"
+          ],
+          "notes": "黑色票据粘贴单：票据粘贴处（240×140mm）、单据共( )张、事由（含起止日期，手写示例 10月24日~10月26日 洛阳出差）、领导批示、人民币大写、小写金额百十万千百十元角分、报销人/经手人/年月日。"
+        }
+      ]
+    }
+  ]
+}
