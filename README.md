@@ -6,7 +6,17 @@ v4.0.0 离线差旅报销工具，提供网页端与 Android App 端。可运行
 
 ### 双端总览
 
-![双端设计总览](design-docs/images/design-board.png)
+[查看完整设计长图](design-docs/images/design-board.png)
+
+![双端设计总览，第 1 部分](design-board-01.png)
+
+![双端设计总览，第 2 部分](design-board-02.png)
+
+![双端设计总览，第 3 部分](design-board-03.png)
+
+![双端设计总览，第 4 部分](design-board-04.png)
+
+![双端设计总览，第 5 部分](design-board-05.png)
 
 ### 网页端 1440
 
